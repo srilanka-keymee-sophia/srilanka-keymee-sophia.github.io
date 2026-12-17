@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Sri Lanka | by Keymee &amp; Sophia</title>
+  <meta name="description" content="Our International Day project about Sri Lanka - the Pearl of the Indian Ocean!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #8D153A;
+      --orange: #EB7400;
+      --green: #00534E;
+      --gold: #FFBE29;
+      --cream: #FFF8E7;
+      --sea: #0E8AA8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Baloo 2', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+      background: var(--cream);
+      background-image: radial-gradient(#f3e3b8 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: #2b2b2b;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+    .note { font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 1.25rem; }
+
+    /* ---------- header ---------- */
+    header {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--orange) 100%);
+      color: white;
+      text-align: center;
+      padding: 46px 20px 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      margin: 0;
+      line-height: 1.15;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+    }
+    header p { margin: 8px 0 0; font-size: 1.25rem; }
+    .float { position: absolute; font-size: 2.2rem; opacity: .9; animation: floaty 4s ease-in-out infinite; }
+    .f1 { left: 6%; top: 20%; } .f2 { right: 7%; top: 18%; animation-delay: 1s; }
+    .f3 { left: 14%; bottom: 22%; animation-delay: 2s; } .f4 { right: 15%; bottom: 25%; animation-delay: .5s; }
+    @keyframes floaty { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(8deg); } }
+    .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 44px; }
+    .bounce { display: inline-block; animation: bounce 1.6s infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* ---------- menu ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      padding: 12px; background: rgba(255,248,231,0.95);
+      border-bottom: 3px dashed var(--gold);
+    }
+    nav a {
+      background: var(--green); color: white; text-decoration: none;
+      padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: 1rem;
+      transition: transform .15s;
+    }
+    nav a:hover { transform: scale(1.08) rotate(-2deg); background: var(--maroon); }
+
+    main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
+
+    section {
+      background: white;
+      border-radius: 22px;
+      padding: 26px;
+      margin: 30px 0;
+      box-shadow: 0 7px 0 rgba(0,0,0,0.08);
+      border: 3px solid var(--gold);
+      position: relative;
+      scroll-margin-top: 70px;
+    }
+    /* washi tape on each section */
+    section::before {
+      content: ""; position: absolute; top: -14px; left: 50%;
+      width: 110px; height: 26px; transform: translateX(-50%) rotate(-3deg);
+      background: repeating-linear-gradient(45deg, rgba(235,116,0,.55) 0 10px, rgba(255,190,41,.55) 10px 20px);
+      border-radius: 3px;
+    }
+    h2 { color: var(--maroon); margin: 0 0 6px; font-size: 2rem; line-height: 1.2; }
+    h3 { color: var(--green); margin: 0 0 4px; font-size: 1.3rem; }
+    .sub { color: #666; margin-top: 0; }
+
+    /* ---------- intro ---------- */
+    .facts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px;
+    }
+    .fact {
+      background: var(--cream); border-radius: 16px; padding: 14px; text-align: center;
+      border: 2px dashed var(--orange);
+    }
+    .fact .emoji { font-size: 2.2rem; }
+    .fact b { display: block; color: var(--green); font-size: 1.1rem; }
+
+    .timeline { list-style: none; padding: 0; margin: 18px 0 0; border-left: 5px solid var(--gold); }
+    .timeline li { position: relative; padding: 6px 0 14px 22px; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -13px; top: 12px; width: 18px; height: 18px;
+      background: var(--maroon); border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 2px var(--maroon);
+    }
+    .timeline .year {
+      display: inline-block; background: var(--maroon); color: white; border-radius: 8px;
+      padding: 0 10px; font-weight: 800; margin-right: 6px;
+    }
+
+    /* ---------- places ---------- */
+    .places { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-top: 18px; }
+    .place {
+      background: var(--cream); border-radius: 18px; overflow: hidden;
+      border: 3px solid white; box-shadow: 0 4px 0 rgba(0,0,0,.08);
+      transition: transform .2s;
+    }
+    .place:nth-child(odd) { transform: rotate(-1deg); }
+    .place:nth-child(even) { transform: rotate(1deg); }
+    .place:hover { transform: rotate(0) scale(1.03); }
+    .pic {
+      height: 160px; position: relative; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pic .num {
+      position: absolute; top: 10px; left: 10px; z-index: 2; background: white; color: var(--maroon);
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; box-shadow: 0 2px 0 rgba(0,0,0,.2);
+    }
+    .place .txt { padding: 14px 16px 16px; font-size: 1rem; }
+    .tag {
+      display: inline-block; background: var(--gold); color: #4a3500; font-size: .85rem;
+      padding: 0 10px; border-radius: 999px; font-weight: 700; margin-top: 6px;
+    }
+    .bg1 { background: linear-gradient(135deg,#c0632f,#e8a25a); }
+    .bg2 { background: linear-gradient(135deg,#2e8b57,#9ad27a); }
+    .bg3 { background: linear-gradient(135deg,#4f6fd1,#9bb5ff); }
+    .bg4 { background: linear-gradient(135deg,#b88a3e,#f0d39a); }
+    .bg5 { background: linear-gradient(135deg,#0e8aa8,#7fd8e8); }
+    .bg6 { background: linear-gradient(135deg,#5c8f6b,#cfe7c2); }
+    .bg7 { background: linear-gradient(135deg,#6d5a8c,#c4b3e0); }
+    .bg8 { background: linear-gradient(135deg,#8D153A,#e07a9a); }
+
+    /* ---------- why it matters ---------- */
+    .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 16px; }
+    .why-box { border-radius: 18px; padding: 18px; color: white; }
+    .why-box h3 { color: white; }
+    .why-box ul { margin: 6px 0 0; padding-left: 20px; }
+    .w1 { background: var(--sea); } .w2 { background: var(--green); } .w3 { background: var(--orange); }
+
+    .records { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 22px; }
+    .record {
+      border: 3px solid var(--maroon); border-radius: 18px; padding: 16px; text-align: center; background: #fff3f6;
+    }
+    .record .big { font-size: 3rem; line-height: 1; }
+    .record .badge {
+      display: inline-block; background: var(--maroon); color: white; padding: 2px 12px;
+      border-radius: 999px; font-size: .85rem; font-weight: 800; margin: 8px 0 4px; letter-spacing: .5px;
+    }
+    .unesco-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+    .unesco-list span { background: white; border: 2px solid var(--maroon); border-radius: 999px; padding: 0 10px; font-size: .85rem; }
+
+    /* ---------- culture ---------- */
+    .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+    .person { text-align: center; background: var(--cream); border-radius: 16px; padding: 12px; border: 2px solid var(--gold); }
+    .person .emoji { font-size: 2.4rem; }
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-top: 18px; }
+    .c-card { border-radius: 18px; padding: 18px; background: var(--cream); border-left: 8px solid var(--orange); }
+    .c-card .emoji { font-size: 2.4rem; float: right; margin-left: 8px; }
+    .ayubowan {
+      margin-top: 20px; text-align: center; padding: 22px; border-radius: 20px;
+      background: linear-gradient(135deg, var(--gold), #ffd977); border: 3px dashed var(--maroon);
+    }
+    .ayubowan .hands { font-size: 3rem; }
+    .ayubowan .word { font-size: 2.4rem; font-weight: 800; color: var(--maroon); line-height: 1.1; }
+
+    /* ---------- food ---------- */
+    .food-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .food { display: flex; gap: 14px; align-items: center; background: var(--cream); border-radius: 16px; padding: 12px; }
+    .food .emoji { font-size: 2.6rem; flex-shrink: 0; }
+    .spicy { color: #d33; font-size: .9rem; font-weight: 700; }
+
+    /* ---------- compare ---------- */
+    table { width: 100%; border-collapse: collapse; font-size: 1rem; margin-top: 10px; }
+    th, td { padding: 10px; text-align: center; border-bottom: 2px solid #f0e2c0; }
+    th { background: var(--maroon); color: white; }
+    th:first-child { border-radius: 12px 0 0 0; } th:last-child { border-radius: 0 12px 0 0; }
+    td:first-child { font-weight: 700; color: var(--green); }
+
+    /* ---------- quiz ---------- */
+    .quiz-q { font-weight: 700; margin-bottom: 10px; font-size: 1.2rem; }
+    .quiz-options button {
+      font-family: inherit; font-size: 1rem; font-weight: 700; margin: 4px; padding: 8px 18px;
+      border-radius: 999px; border: 3px solid var(--green); background: white; cursor: pointer;
+    }
+    .quiz-options button:hover:not(:disabled) { background: var(--gold); }
+    .right { background: #b8f2c9 !important; border-color: #1a9c4a !important; }
+    .wrong { background: #ffc9c9 !important; border-color: #d33 !important; }
+    #quiz-msg { margin-top: 10px; font-weight: 700; min-height: 1.5em; }
+    .progress { height: 12px; background: #eee; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress div { height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--gold)); transition: width .4s; }
+
+    .flag { height: 0.9em; width: auto; vertical-align: -0.08em; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .big-flag { height: 0.8em; border: 2px solid white; }
+    footer { background: var(--green); color: white; text-align: center; padding: 28px 16px; font-size: 1.15rem; }
+    footer small { display: block; opacity: .85; margin-top: 6px; }
+    .top-btn {
+      position: fixed; right: 16px; bottom: 16px; background: var(--maroon); color: white; border: none;
+      width: 48px; height: 48px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.25);
+      text-decoration: none; display: flex; align-items: center; justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.05rem; }
+      body { font-size: 16px; }
+      section { padding: 20px 16px; }
+      h2 { font-size: 1.6rem; }
+      .float { font-size: 1.4rem; opacity: .35; }
+      .f1, .f2 { top: 6px; }
+      .culture-grid { grid-template-columns: 1fr; }
+      nav a { padding: 5px 12px; font-size: .9rem; }
+      .place:nth-child(odd), .place:nth-child(even) { transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <span class="float f1">🐘</span><span class="float f2">🌴</span>
+    <span class="float f3">🍵</span><span class="float f4">🐋</span>
+    <h1>Ayubowan! 🙏<br>Welcome to Sri Lanka <span class="bounce"><img class="flag big-flag" src="https://flagcdn.com/lk.svg" alt="Sri Lanka flag"></span></h1>
+    <p>The Pearl of the Indian Ocean 🌊 ✨</p>
+    <p class="note">An International Day project by Keymee &amp; Sophia</p>
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#FFF8E7"/>
+    </svg>
+  </header>
+
+  <nav>
+    <a href="#intro">👋 Intro</a>
+    <a href="#places">🏞️ Places</a>
+    <a href="#matters">🌍 Why SL Matters</a>
+    <a href="#culture">🎭 Culture</a>
+    <a href="#food">🍛 Food</a>
+    <a href="#quiz">🧠 Quiz</a>
+  </nav>
+
+  <main>
+
+    <!-- ================= INTRODUCTION ================= -->
+    <section id="intro">
+      <h2>👋 Introduction</h2>
+      <p>
+        Sri Lanka is a beautiful tear-drop shaped island 💧 in the Indian Ocean, just south of India.
+        It has golden beaches, misty tea mountains, rainforests, ancient cities and LOTS of elephants! 🐘
+        A long time ago people called it <b>Ceylon</b>.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><div class="emoji">🎉</div><b>Independence Day</b>4 February 1948 – free from British rule!</div>
+        <div class="fact"><div class="emoji">🏛️</div><b>Capital City</b>Sri Jayawardenepura Kotte (where Parliament is)</div>
+        <div class="fact"><div class="emoji">🏙️</div><b>Biggest City</b>Colombo – the busy business capital</div>
+        <div class="fact"><div class="emoji">👨‍👩‍👧</div><b>People</b>About 22 million</div>
+        <div class="fact"><div class="emoji">🗣️</div><b>Languages</b>Sinhala &amp; Tamil (and English!)</div>
+        <div class="fact"><div class="emoji">💰</div><b>Money</b>Sri Lankan Rupee (LKR)</div>
+      </div>
+
+      <h3 style="margin-top:24px">📜 Leaders: then and now</h3>
+      <ul class="timeline">
+        <li><span class="year">1948</span> Ceylon becomes independent on <b>4 February</b>. Every year Sri Lankans celebrate with flags, parades and the national anthem! 🎊 The first Prime Minister was <b>D. S. Senanayake</b>, known as the "Father of the Nation".</li>
+        <li><span class="year">1972</span> Ceylon becomes a republic and changes its name to <b>Sri Lanka</b>. <b>William Gopallawa</b> becomes the <b>first President</b>.</li>
+        <li><span class="year">1978</span> <b>J. R. Jayewardene</b> becomes the first <b>Executive President</b> (a president with real power to run the country).</li>
+        <li><span class="year">NOW</span> The President today is <b>Anura Kumara Dissanayake</b>, who was elected in September 2024. 🗳️</li>
+      </ul>
+    </section>
+
+    <!-- ================= PLACES ================= -->
+    <section id="places">
+      <h2>🏞️ Breathtaking Places in Sri Lanka</h2>
+      <p class="sub">Our top 8 places you HAVE to visit! 😍</p>
+
+      <div class="places">
+        <div class="place">
+          <div class="pic bg1"><span class="num">1</span>🦁<img src="images/sigiriya.jpg" alt="Sigiriya rock" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Sigiriya (Lion Rock)</h3>
+            A HUGE rock, about 200 m tall, with the ruins of a king's palace on top! King Kashyapa built it about 1,500 years ago.
+            You climb up between two giant stone lion paws 🐾 and see ancient paintings on the walls.
+            <br><span class="tag">UNESCO site ⭐</span>
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg2"><span class="num">2</span>🚂<img src="images/ella.jpg" alt="Nine Arches Bridge in Ella" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Ella</h3>
+            A cool little mountain town full of green tea hills. 🌿 The famous <b>Nine Arches Bridge</b> is here, and you can watch the blue train go across it!
+            The train ride from Kandy to Ella is called one of the most beautiful in the world.
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg3"><span class="num">3</span>🏞️<img src="images/kandy.jpg" alt="Kandy Lake" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Kandy</h3>
+            The last royal capital of the old Sri Lankan kings 👑. It sits in the hills around a pretty lake.
+            Kandy is famous for the Temple of the Tooth and the Esala Perahera festival.
+            <br><span class="tag">UNESCO site ⭐</span>
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg4"><span class="num">4</span>🛕<img src="images/anuradhapura.jpg" alt="Anuradhapura stupa" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Anuradhapura &amp; Polonnaruwa</h3>
+            Two ancient cities that were Sri Lanka's capitals long ago! Anuradhapura has giant white stupas (dome temples) over 2,000 years old.
+            Polonnaruwa has the amazing <b>Gal Vihara</b> – huge Buddha statues carved out of one rock. 🪨
+            <br><span class="tag">2 UNESCO sites ⭐⭐</span>
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg5"><span class="num">5</span>🏖️<img src="images/mirissa.jpg" alt="Mirissa beach" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Golden Beaches of Mirissa</h3>
+            Down south, Mirissa has golden sand, palm trees and turquoise water. 🌴
+            It is one of the best places in the world to see <b>blue whales</b> 🐋 – the biggest animals EVER!
+            Climb Coconut Tree Hill for the best photos.
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg6"><span class="num">6</span>🌸<img src="images/nuwara-eliya.jpg" alt="Nuwara Eliya" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Nuwara Eliya – "Little England"</h3>
+            High up in the mountains (almost 1,900 m!) it's cool and misty, so it feels like Europe! 🧥
+            It has old English-style houses, flower gardens, Gregory Lake, strawberries 🍓 and tea everywhere.
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg7"><span class="num">7</span>🏰<img src="images/galle-fort.jpg" alt="Galle Fort lighthouse" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Galle Fort</h3>
+            A seaside fort first built by the Portuguese and made bigger by the Dutch in the 1600s.
+            You can walk on the old walls by the ocean, see the white lighthouse 🗼 and explore cute streets with cafés.
+            <br><span class="tag">UNESCO site ⭐</span>
+          </div>
+        </div>
+
+        <div class="place">
+          <div class="pic bg8"><span class="num">8</span>🪷<img src="images/dalada-maligawa.jpg" alt="Sri Dalada Maligawa" onerror="this.remove()"></div>
+          <div class="txt">
+            <h3>Sri Dalada Maligawa</h3>
+            The <b>Temple of the Sacred Tooth Relic</b> in Kandy. It keeps a tooth relic of the Buddha, so it is
+            one of the most special places for Buddhists in the whole world. 🙏 It has golden roofs, drums and lots of flowers.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY SL MATTERS ================= -->
+    <section id="matters">
+      <h2>🌍 Why Sri Lanka Matters to the World</h2>
+      <p class="sub">Small island… BIG importance! 💪</p>
+
+      <div class="why">
+        <div class="why-box w1">
+          <h3>🚢 Strategic Location</h3>
+          Sri Lanka sits right in the middle of the Indian Ocean, next to some of the busiest shipping routes in the world.
+          Ships travelling between Asia, the Middle East, Africa and Europe pass close by, and many stop at the Port of Colombo. ⚓
+        </div>
+        <div class="why-box w2">
+          <h3>🐆 Rich Biodiversity Hotspot</h3>
+          It's full of unique plants and animals – many live nowhere else on Earth!
+          <ul>
+            <li>🐘 Asian elephants</li>
+            <li>🐆 Sri Lankan leopards (Yala National Park has LOTS)</li>
+            <li>🐋 Blue whales in the southern sea</li>
+          </ul>
+        </div>
+        <div class="why-box w3">
+          <h3>📦 Famous Exports</h3>
+          <ul>
+            <li>🍵 <b>Ceylon Tea</b> – loved all over the world</li>
+            <li>🌿 <b>Ceylon Cinnamon</b> – the "true cinnamon"</li>
+            <li>💎 <b>Ceylon Sapphires</b> – beautiful blue gems from Ratnapura, the "City of Gems"</li>
+            <li>🌶️ <b>Spices</b> – pepper, cloves, cardamom and nutmeg</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="records">
+        <div class="record">
+          <div class="big">🏆</div>
+          <div class="badge">8 UNESCO SITES</div>
+          <p style="margin:4px 0">Sri Lanka has <b>8</b> UNESCO World Heritage Sites – that's a lot for a small island!</p>
+          <div class="unesco-list">
+            <span>Anuradhapura</span><span>Polonnaruwa</span><span>Sigiriya</span><span>Kandy</span>
+            <span>Galle</span><span>Dambulla</span><span>Sinharaja Forest</span><span>Central Highlands</span>
+          </div>
+        </div>
+        <div class="record">
+          <div class="big">🌳</div>
+          <div class="badge">WORLD RECORD</div>
+          <p style="margin:4px 0">The <b>Jaya Sri Maha Bodhi</b> in Anuradhapura was planted in <b>288 BC</b>. It is the world's oldest living tree planted by humans with a known planting date – over 2,300 years old! 🤯</p>
+        </div>
+        <div class="record">
+          <div class="big">👩‍💼</div>
+          <div class="badge">WORLD FIRST</div>
+          <p style="margin:4px 0">In <b>1960</b>, <b>Sirimavo Bandaranaike</b> became the <b>first woman Prime Minister in the world</b>! 🙌</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CULTURE ================= -->
+    <section id="culture">
+      <h2>🎭 Culture in Sri Lanka</h2>
+      <p class="sub">Many cultures – ONE island! 🤝</p>
+
+      <h3>🌈 A Mix of Cultures</h3>
+      <p>Different communities live together in Sri Lanka, each with their own language, food and festivals:</p>
+      <div class="people">
+        <div class="person"><div class="emoji">🪷</div><b>Sinhala</b><br><small>Biggest group, speaks Sinhala</small></div>
+        <div class="person"><div class="emoji">🪔</div><b>Tamil</b><br><small>Speaks Tamil</small></div>
+        <div class="person"><div class="emoji">🌙</div><b>Muslim</b><br><small>Also called Moors</small></div>
+        <div class="person"><div class="emoji">⛪</div><b>Burgher</b><br><small>Families with Dutch &amp; Portuguese roots</small></div>
+      </div>
+      <p>That's why Sri Lanka celebrates Vesak, Deepavali, Eid, Christmas and more! 🎉</p>
+
+      <div class="culture-grid">
+        <div class="c-card">
+          <span class="emoji">🐘</span>
+          <h3>Kandy Esala Perahera</h3>
+          One of the most spectacular festivals in Asia! Every July or August, for about 10 nights, Kandy has a giant parade with
+          elephants dressed in sparkly lit-up costumes ✨, dancers, drummers and fire-twirlers 🔥.
+        </div>
+        <div class="c-card">
+          <span class="emoji">🌞</span>
+          <h3>Sinhala &amp; Tamil New Year</h3>
+          Celebrated on <b>13–14 April</b> by both Sinhala and Tamil people. Families light the hearth at a lucky time,
+          cook <b>kiribath</b> (milk rice), eat sweets like kokis and kavum, and play fun games like pillow fights on a pole! 🎈
+        </div>
+        <div class="c-card">
+          <span class="emoji">🥁</span>
+          <h3>Traditional Dance &amp; Drumming</h3>
+          <b>Kandyan dance</b> is the most famous. The dancers wear a shiny silver costume called <b>Ves</b>, and they jump and spin
+          to the beat of the <b>Geta Bera</b> drum. It's super energetic! 💃
+        </div>
+        <div class="c-card">
+          <span class="emoji">👰</span>
+          <h3>Attire, Crafts &amp; Arts</h3>
+          <b>Kandyan bride:</b> a beautiful <b>Osariya</b> saree with lots of gold jewellery. 💍<br>
+          <b>Kandyan groom:</b> a royal-style outfit with a fancy four-cornered hat. 👑<br>
+          <b>Ves Muhunu (masks):</b> colourful hand-carved wooden masks, many made in Ambalangoda, used in traditional dances and dramas. 👺
+        </div>
+      </div>
+
+      <div class="ayubowan">
+        <div class="hands">🙏</div>
+        <div class="word">Ayubowan!</div>
+        <p class="note" style="margin:6px 0 0">This is how Sri Lankans say hello – with palms pressed together. It means <b>"May you live long!"</b>
+        Sri Lankans are famous for their warm, friendly hospitality. 💛</p>
+      </div>
+    </section>
+
+    <!-- ================= FOOD ================= -->
+    <section id="food">
+      <h2>🍛 Yummy Sri Lankan Food</h2>
+      <p class="sub">Warning: some of these are SPICY! 🌶️🔥</p>
+      <div class="food-list">
+        <div class="food"><div class="emoji">🍛</div><div><b>Rice &amp; Curry</b><br>The #1 meal! Rice with lots of little curries around it. <span class="spicy">🌶️🌶️</span></div></div>
+        <div class="food"><div class="emoji">🥞</div><div><b>Hoppers (Appa)</b><br>Bowl-shaped pancakes, crispy on the edges. Egg hoppers are the best! 🍳</div></div>
+        <div class="food"><div class="emoji">🍜</div><div><b>String Hoppers</b><br>Little nests of steamed rice noodles – great for breakfast.</div></div>
+        <div class="food"><div class="emoji">🥘</div><div><b>Kottu</b><br>Chopped roti fried with veggies and egg. You can HEAR it being made – clang clang clang! <span class="spicy">🌶️</span></div></div>
+        <div class="food"><div class="emoji">🥥</div><div><b>Pol Sambol</b><br>Grated coconut with chilli and lime. Goes with everything! <span class="spicy">🌶️🌶️🌶️</span></div></div>
+        <div class="food"><div class="emoji">🍚</div><div><b>Kiribath</b><br>Milk rice cut into diamond shapes – eaten on special days like New Year.</div></div>
+        <div class="food"><div class="emoji">🍮</div><div><b>Watalappan</b><br>A sweet coconut and jaggery pudding, loved by the Muslim community and everyone else too! 😋</div></div>
+        <div class="food"><div class="emoji">🍱</div><div><b>Lamprais</b><br>Rice and curries baked in a banana leaf – a famous Burgher dish.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section id="compare">
+      <h2><img class="flag" src="https://flagcdn.com/lk.svg" alt="Sri Lanka flag"> + <img class="flag" src="https://flagcdn.com/eg.svg" alt="Egypt flag"> Sri Lanka &amp; Egypt</h2>
+      <p>Keymee is from Sri Lanka and Sophia is from Egypt, so we compared our two countries! 😄</p>
+      <table>
+        <tr><th></th><th><img class="flag" src="https://flagcdn.com/lk.svg" alt="Sri Lanka flag"> Sri Lanka</th><th><img class="flag" src="https://flagcdn.com/eg.svg" alt="Egypt flag"> Egypt</th></tr>
+        <tr><td>Capital</td><td>Sri Jayawardenepura Kotte</td><td>Cairo</td></tr>
+        <tr><td>Language</td><td>Sinhala &amp; Tamil</td><td>Arabic</td></tr>
+        <tr><td>Famous for</td><td>Tea, elephants &amp; beaches</td><td>Pyramids &amp; the Nile</td></tr>
+        <tr><td>Weather</td><td>Hot &amp; rainy 🌧️</td><td>Hot &amp; dry ☀️</td></tr>
+        <tr><td>Money</td><td>Rupee</td><td>Egyptian Pound</td></tr>
+        <tr><td>Say hello!</td><td>Ayubowan 🙏</td><td>Ahlan 👋</td></tr>
+      </table>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section id="quiz">
+      <h2>🧠 Quick Quiz! How much did you learn?</h2>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div id="quiz-msg"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    Made with 💚 by <b>Keymee</b> <img class="flag" src="https://flagcdn.com/lk.svg" alt="Sri Lanka flag"> &amp; <b>Sophia</b> <img class="flag" src="https://flagcdn.com/eg.svg" alt="Egypt flag">
+    <small>International Day Project · Thanks for visiting our stall! 🙏</small>
+  </footer>
+
+  <a class="top-btn" href="#top" aria-label="Back to top">⬆</a>
+
+  <script>
+    var questions = [
+      { q: 'When is Sri Lanka\'s Independence Day?', options: ['4 February', '1 January', '25 December'], answer: 0 },
+      { q: 'What does "Ayubowan" mean?', options: ['Good night', 'May you live long', 'Thank you'], answer: 1 },
+      { q: 'Who was the world\'s first woman Prime Minister?', options: ['Indira Gandhi', 'Margaret Thatcher', 'Sirimavo Bandaranaike'], answer: 2 },
+      { q: 'Which giant animal can you see near Mirissa?', options: ['Blue whale', 'Polar bear', 'Giraffe'], answer: 0 },
+      { q: 'Which place is called "Little England"?', options: ['Galle', 'Nuwara Eliya', 'Colombo'], answer: 1 },
+      { q: 'How many UNESCO World Heritage Sites does Sri Lanka have?', options: ['3', '5', '8'], answer: 2 },
+      { q: 'Which famous festival has elephants parading in Kandy?', options: ['Esala Perahera', 'Diwali', 'Carnival'], answer: 0 },
+      { q: 'What was Sri Lanka called before 1972?', options: ['Persia', 'Ceylon', 'Siam'], answer: 1 }
+    ];
+    var current = 0, score = 0;
+
+    function showQuestion() {
+      var qBox = document.getElementById('quiz-q');
+      var optBox = document.getElementById('quiz-options');
+      var msg = document.getElementById('quiz-msg');
+      document.getElementById('bar').style.width = (current / questions.length * 100) + '%';
+      optBox.innerHTML = '';
+      msg.textContent = '';
+
+      if (current >= questions.length) {
+        var stars = score === questions.length ? ' 🌟 PERFECT! You are a Sri Lanka expert!' :
+                    score >= 5 ? ' 🎉 Great job!' : ' 😊 Scroll up and try again!';
+        qBox.textContent = 'You got ' + score + ' out of ' + questions.length + '!' + stars;
+        var again = document.createElement('button');
+        again.textContent = 'Play again 🔁';
+        again.onclick = function () { current = 0; score = 0; showQuestion(); };
+        optBox.appendChild(again);
+        return;
+      }
+
+      var item = questions[current];
+      qBox.textContent = (current + 1) + '. ' + item.q;
+      item.options.forEach(function (text, i) {
+        var b = document.createElement('button');
+        b.textContent = text;
+        b.onclick = function () {
+          optBox.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+          if (i === item.answer) { b.classList.add('right'); score++; msg.textContent = 'Correct! 🥳'; }
+          else { b.classList.add('wrong'); optBox.children[item.answer].classList.add('right'); msg.textContent = 'Oops! Nice try 😅'; }
+          setTimeout(function () { current++; showQuestion(); }, 1400);
+        };
+        optBox.appendChild(b);
+      });
+    }
+    showQuestion();
+  </script>
+</body>
+</html>
